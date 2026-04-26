@@ -26,6 +26,45 @@
       --nav-height: 70px;
     }
 
+.card-thumb {
+  background: linear-gradient(
+    90deg,
+    #e8e0f0 25%,
+    #d4b8e0 50%,
+    #e8e0f0 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.card-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s, opacity 0.5s ease;
+  animation: fadeImg 0.6s ease forwards;
+}
+.section {
+  animation: fadeUp 0.5s ease both;
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Image fades in */
+@keyframes fadeImg {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Section slides up on load */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+} 
+
     /* ── DARK MODE VARIABLES ── */
     #dark-mode-toggle:checked ~ .website-content {
       --cream:      #1a1a1a;
@@ -45,7 +84,7 @@
       color: #2d1832 !important;
     }
 
-    /* This ensures the toggle button itself is visible */
+    
     #dark-mode-toggle:checked ~ .website-content .theme-switch {
       background: #d4b8e0;
       color: #2d1832;
@@ -323,11 +362,7 @@
   </style>
 </head>
 <body>
-
-  <!-- Hidden Checkbox for Dark Mode Logic -->
   <input type="checkbox" id="dark-mode-toggle">
-
-  <!-- Wrapper for content to apply dark mode styles -->
   <div class="website-content">
 
     <!-- NAVBAR -->
@@ -346,7 +381,7 @@
     <!-- HERO -->
     <section id="home">
       <div class="hero-inner">
-        <div class="hero-pill">🌸 Handcrafted with love · Indore</div>
+        <div class="hero-pill">🌸 Handcrafted with love !!</div>
         <h1 class="hero-title">Your little corner<br>of <em>warmth</em> &amp; flavour</h1>
         <p class="hero-sub">Fresh-roasted beans, homemade syrups, and a cosy corner where every visit feels like home.</p>
         <div class="hero-cta">
@@ -703,7 +738,8 @@
       </div>
     </section>
 
-  </div><!-- end .website-content -->
+  </div>
+    <!-- end .website-content -->
 
   <script>
     document.querySelectorAll('.add-btn').forEach(function(b) {
