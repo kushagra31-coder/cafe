@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>White Lily Café</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── COLOR VARIABLES ── */
+    :root {
+      --plum:       #4a1942;
+      --plum-mid:   #6b2d6b;
+      --plum-light: #9b59a0;
+      --lavender:   #d4b8e0;
+      --cream:      #fdf6f0;
+      --warm-white: #fff8f5;
+      --gold:       #c9973a;
+      --text-dark:  #2d1832;
+      --text-mid:   #6b4c6b;
+      --text-soft:  #9b7aab;
+      --bg-card:    #ffffff;
+      --bg-nav:     rgba(253,246,240,0.95);
+      --shadow-sm:  0 4px 20px rgba(74,25,66,0.10);
+      --shadow-md:  0 12px 40px rgba(74,25,66,0.18);
+      --radius:     18px;
+      --nav-height: 70px;
+    }
+
+    /* ── DARK MODE VARIABLES ── */
+    #dark-mode-toggle:checked ~ .website-content {
+      --cream:      #1a1a1a;
+      --warm-white: #242424;
+      --text-dark:  #f0f0f0;
+      --text-mid:   #dcdcdc;
+      --text-soft:  #a0a0a0;
+      --bg-card:    #2d2d2d;
+      --bg-nav:     rgba(26,26,26,0.95);
+      --shadow-sm:  0 4px 20px rgba(0,0,0,0.3);
+      --shadow-md:  0 12px 40px rgba(0,0,0,0.5);
+      --plum:       #d4b8e0;
+      --plum-light: #e0c4f5;
+    }
+
+    #dark-mode-toggle:checked ~ .website-content .btn-main {
+      color: #2d1832 !important;
+    }
+
+    /* This ensures the toggle button itself is visible */
+    #dark-mode-toggle:checked ~ .website-content .theme-switch {
+      background: #d4b8e0;
+      color: #2d1832;
+    }
+
+    /* ── DARK MODE SECTION BACKGROUNDS ── */
+    #dark-mode-toggle:checked ~ .website-content #categories {
+      background: #1e1218 !important;
+    }
+    #dark-mode-toggle:checked ~ .website-content #coffee {
+      background: linear-gradient(180deg, #1e1218 0%, #1a1020 100%) !important;
+    }
+    #dark-mode-toggle:checked ~ .website-content #cold {
+      background: linear-gradient(180deg, #1a1020 0%, #0d1e24 100%) !important;
+    }
+    #dark-mode-toggle:checked ~ .website-content #juices {
+      background: linear-gradient(180deg, #0d1e24 0%, #121a0d 100%) !important;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family:'Nunito',sans-serif;
+      background:var(--cream);
+      color:var(--text-dark);
+      overflow-x:hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    #dark-mode-toggle { display: none; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:1000;
+      background:var(--bg-nav); backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(155,89,160,0.15);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 6vw; height:var(--nav-height);
+      transition: background 0.3s ease;
+    }
+    .logo { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:600; color:var(--plum); text-decoration: none; }
+    .logo span { color:var(--plum-light); font-style:italic; }
+
+    .nav-links { display:flex; gap:1.5rem; list-style:none; align-items: center; }
+    .nav-links a { text-decoration:none; color:var(--text-mid); font-size:0.9rem; font-weight:600; transition:color 0.2s; }
+    .nav-links a:hover { color:var(--plum); }
+
+    /* Dark Mode Toggle Button */
+    .theme-switch {
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--plum-light);
+      color: var(--text-dark);
+      font-size: 1.2rem;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+    }
+    .theme-switch:hover {
+      background: var(--plum);
+      color: #fff;
+      border-color: var(--plum);
+    }
+
+    /* ── HERO ── */
+    #home {
+      min-height:100vh; position:relative;
+      display:flex; align-items:center; justify-content:center;
+      text-align:center; padding:120px 5% 60px; overflow:hidden;
+      margin-top: 0;
+    }
+    #home::before {
+      content:''; position:absolute; inset:0;
+      background:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1600&q=80') center/cover no-repeat;
+      z-index:0;
+    }
+    #home::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(160deg,rgba(74,25,66,0.82) 0%,rgba(107,45,107,0.68) 45%,rgba(30,10,40,0.90) 100%);
+      z-index:1;
+    }
+    .hero-inner { position:relative; z-index:2; max-width:680px; }
+    .hero-pill {
+      display:inline-block; background:rgba(212,184,224,0.18);
+      border:1px solid rgba(212,184,224,0.4); color:var(--lavender);
+      font-size:0.74rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase;
+      padding:7px 20px; border-radius:50px; margin-bottom:1.5rem;
+      animation:riseIn 0.8s ease both;
+    }
+    .hero-title {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(2.8rem,8vw,5.5rem); color:#fff; line-height:1.08;
+      margin-bottom:1.1rem; animation:riseIn 0.9s 0.1s ease both;
+    }
+    .hero-title em { color:var(--lavender); font-style:italic; }
+    .hero-sub {
+      color:rgba(255,255,255,0.68); font-size:1.05rem; font-weight:300; line-height:1.7;
+      max-width:460px; margin:0 auto 2.2rem; animation:riseIn 1s 0.2s ease both;
+    }
+    .hero-cta { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; animation:riseIn 1s 0.3s ease both; }
+    .btn {
+      display:inline-block; padding:13px 32px; border-radius:50px;
+      font-family:'Nunito',sans-serif; font-size:0.9rem; font-weight:700;
+      text-decoration:none; border:none; cursor:pointer;
+      transition:transform 0.2s,box-shadow 0.2s;
+    }
+    .btn:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,0.28); }
+    .btn-main    { background:var(--lavender); color:var(--plum); }
+    .btn-outline { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,0.45); }
+
+    /* ── SECTIONS ── */
+    .section { padding:80px 6vw; transition: background 0.3s ease; scroll-margin-top: var(--nav-height); }
+    .section-eyebrow { font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--plum-light); font-weight:700; margin-bottom:0.4rem; }
+    .section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(1.9rem,4vw,3rem); color:var(--plum); margin-bottom:0.5rem; line-height:1.15; }
+    .section-sub { color:var(--text-soft); font-size:0.92rem; margin-bottom:2.2rem; max-width:500px; }
+
+    /* ── CATEGORIES ── */
+    #categories { background:var(--warm-white); }
+    .cat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1rem; }
+    .cat-card {
+      display:flex; flex-direction:column; align-items:center; gap:0.55rem;
+      padding:1.6rem 1rem; border-radius:var(--radius); background:var(--bg-card);
+      border:1.5px solid rgba(155,89,160,0.12); text-decoration:none;
+      color:var(--plum); font-weight:700; font-size:0.85rem;
+      box-shadow:var(--shadow-sm); cursor:pointer;
+      transition:border-color 0.2s,box-shadow 0.2s,transform 0.2s;
+    }
+    .cat-card:hover { border-color:var(--plum-light); box-shadow:var(--shadow-md); transform:translateY(-5px); }
+    .cat-emoji { font-size:2rem; }
+    .cat-sub { color:var(--text-soft); font-size:0.74rem; font-weight:400; }
+
+    /* ── FILTER BAR ── */
+    .filter-bar { display:flex; flex-wrap:wrap; gap:0.55rem; margin-bottom:2rem; }
+    .f-btn {
+      padding:9px 22px; border-radius:50px;
+      border:1.5px solid rgba(107,45,107,0.22); background:transparent;
+      color:var(--text-soft); font-family:'Nunito',sans-serif;
+      font-size:0.84rem; font-weight:600; cursor:pointer; transition:all 0.18s;
+    }
+    .f-btn:hover,.f-btn.active { background:var(--plum); color:#fff; border-color:var(--plum); }
+
+    /* ── MENU CARDS ── */
+    .menu-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:1.5rem; }
+    .card {
+      background:var(--bg-card); border-radius:var(--radius); overflow:hidden;
+      box-shadow:var(--shadow-sm); border:1px solid rgba(155,89,160,0.08);
+      transition:transform 0.22s,box-shadow 0.22s;
+    }
+    .card:hover { transform:translateY(-7px); box-shadow:var(--shadow-md); }
+    .card-thumb { width:100%; height:200px; overflow:hidden; position:relative; }
+    .card-thumb img {
+      width:100%; height:100%;
+      object-fit:cover;
+      transition:transform 0.45s;
+    }
+    .card:hover .card-thumb img { transform:scale(1.08); }
+    .badge {
+      position:absolute; top:10px; left:10px;
+      padding:4px 12px; border-radius:50px;
+      font-size:0.67rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+    }
+    .badge-coffee { background:var(--plum);  color:#fff; }
+    .badge-cold   { background:#1e4a5e;      color:#a8dde8; }
+    .badge-juice  { background:#5a7a1a;      color:#d4f0a0; }
+    .badge-new    { background:var(--gold);  color:#fff; }
+    .card-body { padding:1rem 1.1rem 1.2rem; }
+    .card-name { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:600; color:var(--plum); margin-bottom:0.28rem; }
+    .card-desc { font-size:0.78rem; color:var(--text-soft); line-height:1.55; margin-bottom:0.9rem; }
+    .card-foot { display:flex; align-items:center; justify-content:space-between; }
+    .price { font-size:1.08rem; font-weight:700; color:var(--plum-mid); }
+    .add-btn {
+      width:33px; height:33px; border-radius:50%; background:var(--lavender);
+      border:none; color:var(--plum); font-size:1.3rem; font-weight:700; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      transition:background 0.18s,transform 0.15s;
+    }
+    .add-btn:hover { background:var(--plum); color:#fff; transform:scale(1.18); }
+
+    /* ── SECTION BACKGROUNDS with smooth blend ── */
+    #coffee {
+      background: linear-gradient(180deg, #fdf6f0 0%, #f5eef8 100%);
+      transition: background 0.3s ease;
+    }
+    #cold {
+      background: linear-gradient(180deg, #f5eef8 0%, #eef5f8 100%);
+      transition: background 0.3s ease;
+    }
+    #juices {
+      background: linear-gradient(180deg, #eef5f8 0%, #f0f8ee 100%);
+      transition: background 0.3s ease;
+    }
+
+    /* ── ABOUT ── */
+    #about { display:grid; grid-template-columns:1fr 1fr; min-height:400px; }
+    .about-img { background:url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900&q=80') center/cover no-repeat; }
+    .about-text { background:var(--plum); padding:60px 6vw; display:flex; flex-direction:column; justify-content:center; }
+    .about-text .section-eyebrow { color:var(--lavender); }
+    .about-text .section-title   { color:#fff; margin-bottom:0.9rem; }
+    .about-text p { color:rgba(255,255,255,0.62); font-size:0.94rem; line-height:1.8; margin-bottom:1.3rem; font-weight:300; }
+    .stats { display:flex; gap:2rem; margin-top:0.5rem; }
+    .stat-num { font-family:'Cormorant Garamond',serif; font-size:2.3rem; font-weight:600; color:var(--lavender); line-height:1; }
+    .stat-lbl { font-size:0.73rem; color:rgba(255,255,255,0.42); text-transform:uppercase; letter-spacing:0.1em; margin-top:3px; }
+
+    /* ── REVIEWS ── */
+    #reviews {
+      background: linear-gradient(135deg,#2d0d2a 0%,#1a0818 60%,#3b1040 100%);
+      position: relative; overflow: hidden;
+    }
+    #reviews .section-eyebrow { color:var(--lavender); }
+    #reviews .section-title   { color:#fff; }
+    #reviews .section-sub     { color:rgba(255,255,255,0.42); }
+    .reviews-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.4rem; }
+    .review-card {
+      background:rgba(255,255,255,0.06); border:1px solid rgba(212,184,224,0.18);
+      border-radius:var(--radius); padding:1.6rem; backdrop-filter:blur(8px);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .review-card:hover { transform:translateY(-4px); box-shadow:0 8px 30px rgba(0,0,0,0.3); }
+    .review-stars { color:#f0c040; font-size:1rem; margin-bottom:0.9rem; }
+    .review-text {
+      color:rgba(255,255,255,0.75); font-size:0.88rem;
+      line-height:1.7; margin-bottom:1.2rem; font-style:italic;
+    }
+    .review-author { display:flex; align-items:center; gap:0.8rem; }
+    .review-avatar {
+      width:38px; height:38px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-weight:700; color:#fff; font-size:0.9rem; flex-shrink:0;
+    }
+    .review-name  { color:#fff; font-weight:700; font-size:0.88rem; }
+    .review-meta  { color:rgba(255,255,255,0.38); font-size:0.75rem; margin-top:2px; }
+
+    /* ── CONTACT ── */
+    #contact { background:linear-gradient(135deg,#2d0d2a 0%,#1a0818 60%,#3b1040 100%); }
+    #contact .section-eyebrow { color:var(--lavender); }
+    #contact .section-title   { color:#fff; }
+    #contact .section-sub     { color:rgba(255,255,255,0.42); }
+    .contact-wrap { display:grid; grid-template-columns:1fr 1.2fr; gap:4rem; align-items:start; }
+    .c-info p { color:rgba(255,255,255,0.52); font-size:0.9rem; line-height:1.85; margin-bottom:1.8rem; font-weight:300; }
+    .c-row { display:flex; align-items:center; gap:0.9rem; margin-bottom:1rem; color:rgba(255,255,255,0.72); font-size:0.88rem; }
+    .c-icon { width:38px; height:38px; border-radius:10px; background:rgba(212,184,224,0.12); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+    .c-form { display:flex; flex-direction:column; gap:0.9rem; }
+    .f-input {
+      background:rgba(255,255,255,0.07); border:1.5px solid rgba(212,184,224,0.18);
+      border-radius:12px; padding:13px 16px; color:#fff;
+      font-family:'Nunito',sans-serif; font-size:0.9rem; outline:none;
+      transition:border-color 0.2s,background 0.2s;
+    }
+    .f-input::placeholder { color:rgba(255,255,255,0.28); }
+    .f-input:focus { border-color:var(--lavender); background:rgba(255,255,255,0.1); }
+    textarea.f-input { resize:vertical; min-height:110px; }
+    .footer-bar {
+      border-top:1px solid rgba(255,255,255,0.08); margin-top:4rem; padding-top:2rem;
+      display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;
+      color:rgba(255,255,255,0.28); font-size:0.8rem;
+    }
+    .footer-logo { font-family:'Cormorant Garamond',serif; font-size:1.3rem; color:var(--lavender); }
+
+    @keyframes riseIn {
+      from { opacity:0; transform:translateY(28px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    @media (max-width:768px) {
+      #about { grid-template-columns:1fr; }
+      .about-img { height:240px; }
+      .contact-wrap { grid-template-columns:1fr; gap:2.5rem; }
+      .nav-links { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden Checkbox for Dark Mode Logic -->
+  <input type="checkbox" id="dark-mode-toggle">
+
+  <!-- Wrapper for content to apply dark mode styles -->
+  <div class="website-content">
+
+    <!-- NAVBAR -->
+    <nav>
+      <a href="#home" class="logo">White <span>Lily</span> Café</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#coffee">Coffee</a></li>
+        <li><a href="#cold">Cold Drinks</a></li>
+        <li><a href="#juices">Juices</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <label for="dark-mode-toggle" class="theme-switch" title="Toggle Dark Mode">🌙</label>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home">
+      <div class="hero-inner">
+        <div class="hero-pill">🌸 Handcrafted with love · Indore</div>
+        <h1 class="hero-title">Your little corner<br>of <em>warmth</em> &amp; flavour</h1>
+        <p class="hero-sub">Fresh-roasted beans, homemade syrups, and a cosy corner where every visit feels like home.</p>
+        <div class="hero-cta">
+          <a href="#coffee" class="btn btn-main">See Our Menu</a>
+          <a href="#contact" class="btn btn-outline">Visit Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section" id="categories">
+      <p class="section-eyebrow">Browse by type</p>
+      <h2 class="section-title">What sounds good today?</h2>
+      <p class="section-sub">Tap a category and jump straight to it ✨</p>
+      <div class="cat-grid">
+        <a class="cat-card" href="#coffee">
+          <span class="cat-emoji">☕</span><strong>All Coffee</strong>
+          <span class="cat-sub">Hot &amp; freshly brewed</span>
+        </a>
+        <a class="cat-card" href="#cold">
+          <span class="cat-emoji">🧊</span><strong>Cold Drinks</strong>
+          <span class="cat-sub">Cool &amp; refreshing</span>
+        </a>
+        <a class="cat-card" href="#juices">
+          <span class="cat-emoji">🍊</span><strong>Fresh Juices</strong>
+          <span class="cat-sub">Squeezed daily</span>
+        </a>
+        <a class="cat-card" href="#contact">
+          <span class="cat-emoji">📍</span><strong>Visit Us</strong>
+          <span class="cat-sub">Find our location</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- COFFEE SECTION -->
+    <section class="section" id="coffee">
+      <p class="section-eyebrow">Hot &amp; freshly brewed</p>
+      <h2 class="section-title">Coffee Menu</h2>
+      <p class="section-sub">Every cup made to order with beans sourced from farms we actually visit. 🌱</p>
+      <div class="menu-grid">
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://images.pexels.com/photos/5567610/pexels-photo-5567610.jpeg" alt="Espresso"/>
+            <span class="badge badge-coffee">Coffee</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Classic Espresso</div>
+            <div class="card-desc">Double-shot dark roast with a thick golden crema. Pure, intense, deeply satisfying.</div>
+            <div class="card-foot"><span class="price">₹120</span><button class="add-btn">+</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80" alt="Caramel Latte"/>
+            <span class="badge badge-coffee">Coffee</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Caramel Latte</div>
+            <div class="card-desc">Warm espresso, steamed whole milk, and a swirl of buttery caramel. Cosy &amp; sweet.</div>
+            <div class="card-foot"><span class="price">₹185</span><button class="add-btn">+</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://images.pexels.com/photos/7451787/pexels-photo-7451787.jpeg" alt="Americano"/>
+            <span class="badge badge-coffee">Coffee</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Americano</div>
+            <div class="card-desc">Two ristretto shots over hot water. Clean, clear, made for long slow mornings.</div>
+            <div class="card-foot"><span class="price">₹130</span><button class="add-btn">+</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://images.pexels.com/photos/28869126/pexels-photo-28869126.jpeg" alt="Mocha"/>
+            <span class="badge badge-coffee">Coffee</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Dark Chocolate Mocha</div>
+            <div class="card-desc">Espresso + Belgian dark cocoa + steamed milk, finished with whipped cream &amp; cocoa dust.</div>
+            <div class="card-foot"><span class="price">₹200</span><button class="add-btn">+</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://images.pexels.com/photos/8485315/pexels-photo-8485315.jpeg" alt="Cappuccino"/>
+            <span class="badge badge-new">Barista Pick</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Classic Cappuccino</div>
+            <div class="card-desc">Equal parts espresso, steamed milk, and milk foam. Dusting of cocoa powder.</div>
+            <div class="card-foot"><span class="price">₹160</span><button class="add-btn">+</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://images.pexels.com/photos/15483143/pexels-photo-15483143.jpeg" alt="Flat White"/>
+            <span class="badge badge-coffee">Coffee</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Flat White</div>
+            <div class="card-desc">A double shot of espresso with micro-foamed milk. Stronger than a latte.</div>
+            <div class="card-foot"><span class="price">₹170</span><button class="add-btn">+</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLD DRINKS SECTION -->
+    <section class="section" id="cold">
+      <p class="section-eyebrow">Chilled &amp; refreshing</p>
+      <h2 class="section-title">Cold Drinks</h2>
+      <p class="section-sub">When the weather says no to hot — we've got something ice-cold and delicious just for you. 🧊</p>
+      <div class="menu-grid">
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" alt="Cold Brew"/>
+            <span class="badge badge-cold">Cold</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Cold Brew</div>
+            <div class="card-desc">Steeped 18 hours, served over ice. Zero bitterness, all depth — sip slowly.</div>
+            <div class="card-foot"><span class="price">₹170</span><button class="add-btn">+</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://images.pexels.com/photos/5305639/pexels-photo-5305639.jpeg" alt="Iced Latte"/>
+            <span class="badge badge-cold">Cold</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Iced Caramel Latte</div>
+            <div class="card-desc">Espresso over ice, oat milk, salted caramel ribbon — your afternoon pick-me-up.</div>
+            <div class="card-foot"><span class="price">₹200</span><button class="add-btn">+</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://images.pexels.com/photos/11485355/pexels-photo-11485355.jpeg" alt="Choc Shake"/>
+            <span class="badge badge-new">Fan Fav</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Triple Choc Shake</div>
+            <div class="card-desc">Three types of chocolate, premium ice cream, whipped cream on top. Go big.</div>
+            <div class="card-foot"><span class="price">₹230</span><button class="add-btn">+</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://images.pexels.com/photos/19011375/pexels-photo-19011375.jpeg" alt="Vanilla Shake"/>
+            <span class="badge badge-cold">Cold</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Vanilla Dream Shake</div>
+            <div class="card-desc">Classic vanilla ice cream blended thick, topped with cream and a cherry. Timeless.</div>
+            <div class="card-foot"><span class="price">₹200</span><button class="add-btn">+</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://images.pexels.com/photos/36925831/pexels-photo-36925831.jpeg" alt="Lemon Soda"/>
+            <span class="badge badge-cold">Cold</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Lemon Mint Fizz</div>
+            <div class="card-desc">Hand-squeezed lemon, garden-fresh mint, sparkling water. Simple and so good.</div>
+            <div class="card-foot"><span class="price">₹110</span><button class="add-btn">+</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://images.pexels.com/photos/20272825/pexels-photo-20272825.jpeg" alt="Berry Soda"/>
+            <span class="badge badge-cold">Cold</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Wild Berry Soda</div>
+            <div class="card-desc">Mixed berry syrup, a squeeze of lime, topped with sparkling water. Fizzy fun.</div>
+            <div class="card-foot"><span class="price">₹120</span><button class="add-btn">+</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JUICES & SMOOTHIES -->
+    <section class="section" id="juices">
+      <p class="section-eyebrow">Fresh &amp; natural</p>
+      <h2 class="section-title">Juices &amp; Smoothies</h2>
+      <p class="section-sub">Made fresh every morning — no concentrates, no additives, just real fruit. 🍊</p>
+      <div class="menu-grid">
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://images.pexels.com/photos/7974805/pexels-photo-7974805.jpeg"Orange Juice"/>
+            <span class="badge badge-juice">Juice</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Fresh Orange Juice</div>
+            <div class="card-desc">Six juicy oranges, squeezed to order. Pulpy, bright, and full of sunshine.</div>
+            <div class="card-foot"><span class="price">₹120</span><button class="add-btn">+</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://images.pexels.com/photos/8755253/pexels-photo-8755253.jpeg" alt="Watermelon Juice"/>
+            <span class="badge badge-juice">Juice</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Watermelon Cooler</div>
+            <div class="card-desc">Cold-pressed watermelon with a pinch of black salt and fresh mint. Summer in a glass.</div>
+            <div class="card-foot"><span class="price">₹110</span><button class="add-btn">+</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://images.pexels.com/photos/33428584/pexels-photo-33428584.jpeg" alt="Green Juice"/>
+            <span class="badge badge-juice">Juice</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Green Detox Juice</div>
+            <div class="card-desc">Spinach, cucumber, apple, ginger, lemon. Tastes way better than it sounds — promise.</div>
+            <div class="card-foot"><span class="price">₹140</span><button class="add-btn">+</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://images.pexels.com/photos/16724962/pexels-photo-16724962.jpeg" alt="Mango Smoothie"/>
+            <span class="badge badge-new">Fan Fav</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Mango Burst Smoothie</div>
+            <div class="card-desc">Alphonso mango, ripe banana, chilled yoghurt. Thick, tropical, absolutely moreish.</div>
+            <div class="card-foot"><span class="price">₹160</span><button class="add-btn">+</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://images.pexels.com/photos/2291070/pexels-photo-2291070.jpeg" alt="Berry Smoothie"/>
+            <span class="badge badge-juice">Smoothie</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Mixed Berry Smoothie</div>
+            <div class="card-desc">Strawberry, blueberry, raspberry with almond milk and a drizzle of honey.</div>
+            <div class="card-foot"><span class="price">₹175</span><button class="add-btn">+</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://images.pexels.com/photos/7656393/pexels-photo-7656393.jpeg" alt="pomegranate"/>
+            <span class="badge badge-juice">Smoothie</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">pomegranate juice</div>
+            <div class="card-desc">pomegranate, tart , water, and pinch of salt. deep red antioxidant</div>
+            <div class="card-foot"><span class="price">₹100</span><button class="add-btn">+</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="about-img"></div>
+      <div class="about-text">
+        <p class="section-eyebrow">Our story</p>
+        <h2 class="section-title">More than just coffee</h2>
+        <p>We started White Lily Café with one simple belief: a great cup of coffee can make someone's whole day better. Our little corner in Indore became a place where neighbours became regulars, and regulars became friends.</p>
+        <p>Everything we serve is made from scratch — our syrups, cold brew, fresh juices, and whipped cream. No shortcuts, just love. 🌸</p>
+        <div class="stats">
+          <div><div class="stat-num">50+</div><div class="stat-lbl">Menu Items</div></div>
+          <div><div class="stat-num">5 yrs</div><div class="stat-lbl">Of Brewing</div></div>
+          <div><div class="stat-num">10k+</div><div class="stat-lbl">Happy Guests</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section" id="reviews">
+      <p class="section-eyebrow">What people say</p>
+      <h2 class="section-title">Loved by our guests 🌸</h2>
+      <p class="section-sub">Real words from real people who walked through our door.</p>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"The Hazelnut Latte here is absolutely divine. The moment I walked in, the aroma just hugged me. White Lily feels like a second home honestly."</p>
+          <div class="review-author">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#9b59a0,#d4b8e0);">P</div>
+            <div><div class="review-name">Priya Sharma</div><div class="review-meta">Regular visitor · Indore</div></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Tried the Mango Burst Smoothie and the Cold Brew on the same visit — both were incredible. The vibe of this place is just so warm and welcoming."</p>
+          <div class="review-author">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#c9973a,#f0c040);">R</div>
+            <div><div class="review-name">Rohan Verma</div><div class="review-meta">Coffee lover · Indore</div></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★☆</div>
+          <p class="review-text">"Came here for a study session and ended up staying 3 hours. The Dark Chocolate Mocha kept me going and the ambience is just perfect for working."</p>
+          <div class="review-author">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#4a1942,#9b59a0);">A</div>
+            <div><div class="review-name">Ananya Joshi</div><div class="review-meta">Student · Indore</div></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"The Fresh Orange Juice and Green Detox together is my morning ritual now. Everything here is made with so much care — you can actually taste the love."</p>
+          <div class="review-author">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#5a7a1a,#90c050);">S</div>
+            <div><div class="review-name">Sneha Patel</div><div class="review-meta">Health enthusiast · Indore</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+     
+      <h2 class="section-title">We'd love to hear from you</h2>
+      <p class="section-sub">Questions, feedback, or just want to chat about coffee? We're always here. ☕</p>
+      <div class="contact-wrap">
+        <div class="c-info">
+          <p>Whether you're planning a visit, asking about our menu, or just want to say hi — we personally read every message and reply within a day.</p>
+          <div class="c-row"><div class="c-icon">📍</div><span>White Lily Café, Indore, Madhya Pradesh</span></div>
+          <div class="c-row"><div class="c-icon">📞</div><span><a href="tel:+918435841607" style="color:inherit;text-decoration:none;">+91 84358 41607</a></span></div>
+          <div class="c-row"><div class="c-icon">✉️</div><span><a href="mailto:kushgratomar@gmail.com" style="color:inherit;text-decoration:none;">kushgratomar@gmail.com</a></span></div>
+          <div class="c-row"><div class="c-icon">🕗</div><span>Every day · 7:00 AM – 10:00 PM</span></div>
+          <div class="c-row"><div class="c-icon">📸</div><span>@whitelilycafe on Instagram</span></div>
+        </div>
+        <div class="c-form">
+          <input  class="f-input" type="text"  placeholder="Your name 😊"/>
+          <input  class="f-input" type="email" placeholder="Your email"/>
+          <input  class="f-input" type="tel"   placeholder="Phone number (optional)"/>
+          <div style="position:relative;">
+  <select class="f-input" style="cursor:pointer; appearance:none; -webkit-appearance:none; background:rgba(255,255,255,0.07); color:#fff; width:100%;">
+    <option value="" disabled selected style="background:#2d0d2a; color:#fff;">What's this about?</option>
+    <option style="background:#2d0d2a; color:#fff;">General question</option>
+    <option style="background:#2d0d2a; color:#fff;">Menu / Order enquiry</option>
+    <option style="background:#2d0d2a; color:#fff;">Feedback</option>
+    <option style="background:#2d0d2a; color:#fff;">Catering / Group order</option>
+    <option style="background:#2d0d2a; color:#fff;">Something else</option>
+  </select>
+  <span style="position:absolute; right:14px; top:50%; transform:translateY(-50%); color:rgba(255,255,255,0.5); pointer-events:none; font-size:0.8rem;">▼</span>
+</div>
+          <textarea class="f-input" placeholder="Your message…"></textarea>
+          <button class="btn btn-main" style="align-self:flex-start;">Send message ✉️</button>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <div class="footer-logo">White Lily Café 🌸</div>
+        <span>© 2026 White Lily Café · Made with ☕ in Indore</span>
+        <span>kushgratomar@gmail.com · +91 84358 41607</span>
+      </div>
+    </section>
+
+  </div><!-- end .website-content -->
+
+  <script>
+    document.querySelectorAll('.add-btn').forEach(function(b) {
+      b.addEventListener('click', function() {
+        this.textContent = '✓';
+        this.style.background = '#3a8a3a';
+        this.style.color = '#fff';
+        var self = this;
+        setTimeout(function() {
+          self.textContent = '+';
+          self.style.background = '';
+          self.style.color = '';
+        }, 850);
+      });
+    });
+  </script>
+
+</body>
+</html>
